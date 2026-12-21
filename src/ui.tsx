@@ -53,6 +53,8 @@ const PATHS: Record<string, React.ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
+  maximizeWindow: <rect x="5" y="5" width="14" height="14" rx="1" />,
+  restoreWindow: <path d="M9 4h11v11M4 9h11v11H4z" />,
   warning: (
     <>
       <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />

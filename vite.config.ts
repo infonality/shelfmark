@@ -17,6 +17,7 @@ const { version } = JSON.parse(
 // https://vite.dev/config/
 export default defineConfig(async () => ({
   plugins: [react(), tailwindcss()],
+  envPrefix: ["VITE_", "TAURI_ENV_PLATFORM"],
 
   define: {
     __APP_VERSION__: JSON.stringify(version),

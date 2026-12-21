@@ -5,7 +5,8 @@ import "./index.css";
 import { api, Book, Kind, pickLibraryFiles, ProgressEvent, Settings } from "./api";
 import { Appearance, applyAppearance, loadAppearance, saveAppearance } from "./appearance";
 import { Button, cx, Icon, Logo, Spinner } from "./ui";
-import { TITLE_BAR_HEIGHT } from "./platform";
+import { LINUX_LIBRARY_CHROME, TITLE_BAR_HEIGHT } from "./platform";
+import { LibraryWindowControls } from "./LibraryWindowControls";
 import Dashboard from "./pages/Dashboard";
 import Library from "./pages/Library";
 import Settings_ from "./pages/Settings";
@@ -169,7 +170,7 @@ export default function App() {
       {/* Sidebar */}
       <aside className="flex w-60 shrink-0 flex-col border-r border-white/10 bg-sidebar backdrop-blur">
         <div
-          data-tauri-drag-region
+          data-tauri-drag-region={LINUX_LIBRARY_CHROME ? "deep" : ""}
           className="flex items-center gap-2.5 px-5 py-5"
           style={{ paddingTop: 20 + TITLE_BAR_HEIGHT }}
         >
@@ -262,12 +263,11 @@ export default function App() {
       </aside>
 
       {/* Main */}
-      <main className="relative flex-1 overflow-y-auto">
-        {/* No width cap: a maximised window on a wide monitor was showing the
-            library in the middle half of the screen with empty gutters either
-            side. Pages that want a narrower measure — Settings, which is a
-            form — set their own. */}
-        <div className="px-8 py-8">
+      <main className="flex min-w-0 flex-1 flex-col">
+        {LINUX_LIBRARY_CHROME && <LibraryWindowControls />}
+        {/* Reuse the library's top padding for the controls without reducing
+            the content area. Keep the controls outside the scrolling pane. */}
+        <div className={cx("relative min-h-0 flex-1 overflow-y-auto px-8 pb-8", !LINUX_LIBRARY_CHROME && "pt-8")}>
           {view === "dashboard" && (
             <Dashboard
               reloadToken={reloadToken}

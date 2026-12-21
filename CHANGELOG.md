@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.4 — 2026-11-18
+
+- Move the Linux library window's minimize, maximize, and close buttons inside the app. Drag the Shelfmark logo or the space beside the buttons to move the window.
+- Keep the launcher icon sharp at 200% scaling in the Fedora and Debian packages.
+
 ## 0.7.3 — 2026-11-06
 
 - Keep the current PDF page position and visible bitmap stable when moving a reader window between displays or changing scale.
